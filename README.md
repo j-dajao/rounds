@@ -23,7 +23,7 @@ Rounds started as a gift — one person's flashcards, timer, and race-mode cramm
 </tr>
 </table>
 
-## ✨ What it actually does
+##  What it actually does
 
 - **Typed & multiple-choice spaced repetition**, Leitner-box scheduling, no artificial daily card limits
 - **PDF → flashcards**, entirely in your browser — drop in your lecture notes, get back a lesson-by-lesson review queue you approve card-by-card before anything gets saved
