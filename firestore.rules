@@ -7,11 +7,12 @@ service cloud.firestore {
     // (including any other signed-in Google account) is rejected here, even
     // though Firebase Auth itself lets any Google account sign in. Keep this
     // list in sync with frontend/src/lib/allowlist.ts, and redeploy
-    // (`firebase deploy --only firestore:rules`) after editing either one.
+    // (`firebase deploy --only firestore:rules`) after editing either one. 
     function isAllowedUser() {
       return request.auth != null &&
         request.auth.token.email in [
           'daseconddajao@gmail.com',
+          'tiredvetstudent8@gmail.com',
           'monicaflorido17@gmail.com',
           'jasmineclaire0722@gmail.com',
           'friend@gmail.com'
