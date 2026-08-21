@@ -2,7 +2,7 @@
 
 **Spaced repetition for students who are tired of stitching five different study apps together.**
 
-Rounds started as a gift — one person's flashcards, timer, and race-mode cramming tool, built from scratch instead of paying for a subscription bundle. It's now a real, hosted study app anyone can use: upload your lecture notes as a PDF and get a review queue of flashcards in under a minute — parsed entirely in your browser, no AI subscription, no server round-trip — and, genuinely, no cost to run, ever.
+Rounds started as a gift for my girlfriend, Dana — a vet med student juggling flashcards, a study timer, and cram sessions across five different apps. Building it made one thing obvious: that's not a Dana problem, it's a hardworking-student problem. So it grew into a real, hosted study app anyone can use built from scratch instead of paying for a subscription bundle. Upload your lecture notes as a PDF and get a review queue of flashcards in under a minute, parsed entirely in your browser: no AI subscription, no server round-trip, and — genuinely — no cost to run, ever.
 
 ![Rounds dashboard — streak, due cards, exam tracking, and race mode at a glance](docs/screenshots/dashboardscreenshot.png)
 
