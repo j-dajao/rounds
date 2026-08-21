@@ -75,7 +75,7 @@ Open the printed `localhost` URL. Without any Firebase setup, the app runs entir
 2. Copy `frontend/.env.local.example` to `frontend/.env.local` and fill in the config from Project settings → General → Your apps.
 3. Restart `npm run dev`. The header's "Guest mode" button becomes "Sign in with Google".
 
-Sign-in is allowlisted (`frontend/src/lib/allowlist.ts` + `firestore.rules`) — only approved accounts can sync data, everyone else lands safely back in guest mode.
+Sign-in is allowlisted (`frontend/src/lib/allowlist.ts` + `firestore.rules`) — only approved accounts can sync data. This isn't a limit on who can *use* Rounds: guest mode already gets the full feature set, no account needed. It's a deliberate cost/abuse control. Firestore's free tier has real quotas, and an open sign-up is exactly how a free project accidentally gets rate-limited or forced onto a paid plan. Growing the allowlist (or opening it up entirely) later is a two-line edit and a redeploy, not a rebuild, this is a staged rollout, not a permanent wall. Anyone not on the list gets signed back out automatically and lands safely in guest mode.
 
 ## Deploying
 
