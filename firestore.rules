@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Only these emails may ever read or write Firestore data — anyone else
+    // (including any other signed-in Google account) is rejected here, even
+    // though Firebase Auth itself lets any Google account sign in. Keep this
+    // list in sync with frontend/src/lib/allowlist.ts, and redeploy
+    // (`firebase deploy --only firestore:rules`) after editing either one.
+    function isAllowedUser() {
+      return request.auth != null &&
+        request.auth.token.email in [
+          'daseconddajao@gmail.com',
+          'monicaflorido17@gmail.com',
+          'jasmineclaire0722@gmail.com',
+          'friend@gmail.com'
+        ];
+    }
+
+        // run after adding
+        //cd "C:\Users\cletd\Desktop\Projects\Rounds"
+        //firebase deploy --only firestore:rules
+
+    
+    
+    // The root profile doc (users/{uid} itself — e.g. the chosen display
+    // name) and everything in its subcollections (subjects/cards/sessions)
+    // are both restricted to that same allowlisted, authenticated owner.
+    match /users/{uid} {
+      allow read, write: if isAllowedUser() && request.auth.uid == uid;
+    }
+    match /users/{uid}/{collection}/{docId} {
+      allow read, write: if isAllowedUser() && request.auth.uid == uid;
+    }
+  }
+}
