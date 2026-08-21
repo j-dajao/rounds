@@ -15,7 +15,7 @@
 //       'friend@gmail.com'
 //     ];
 // }
-export const ALLOWED_EMAILS = ['daseconddajao@gmail.com', 'monicaflorido17@gmail.com','jasmineclaire0722@gmail.com', 'friend@gmail.com']
+export const ALLOWED_EMAILS = ['daseconddajao@gmail.com','tiredvetstudent8@gmail.com', 'monicaflorido17@gmail.com','jasmineclaire0722@gmail.com', 'friend@gmail.com']
 
 export function isAllowedEmail(email: string | null | undefined): boolean {
   return !!email && ALLOWED_EMAILS.includes(email)
