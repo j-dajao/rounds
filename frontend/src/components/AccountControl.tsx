@@ -20,15 +20,22 @@ export function AccountControl() {
               setBusy(false)
             }
           }}
-          className="flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm disabled:opacity-50"
+          className="flex items-center gap-1.5 rounded-full border px-2.5 sm:px-3 py-1.5 text-sm shrink-0 disabled:opacity-50"
           style={{ borderColor: 'var(--color-border)', color: 'var(--color-ink)' }}
           title={firebaseConfigured ? "Guest progress isn't saved — sign in to keep it" : 'Sign-in coming soon'}
         >
-          {busy ? 'Signing in…' : firebaseConfigured ? 'Sign in with Google' : 'Guest mode'}
+          {busy ? 'Signing in…' : firebaseConfigured ? (
+            <>
+              <span className="sm:hidden">Sign in</span>
+              <span className="hidden sm:inline">Sign in with Google</span>
+            </>
+          ) : (
+            'Guest mode'
+          )}
         </button>
         {rejectedEmail && (
           <div
-            className="absolute right-0 top-full mt-2 w-64 rounded-xl border p-3 text-xs z-10"
+            className="absolute right-0 top-full mt-2 w-56 sm:w-64 rounded-xl border p-3 text-xs z-10"
             style={{ background: 'var(--color-rose-bg)', borderColor: 'var(--color-rose-bg)', color: 'var(--color-rose)' }}
           >
             <div className="font-semibold mb-1">Account not approved</div>

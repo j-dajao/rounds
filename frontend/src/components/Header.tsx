@@ -11,31 +11,36 @@ export function Header({
   center?: React.ReactNode
 }) {
   return (
-    <header className="flex items-center justify-between px-8 py-4 border-b" style={{ borderColor: 'var(--color-border)' }}>
-      <div className="flex items-center gap-4">
-        <Link to="/" className="flex items-center gap-2 font-display text-lg">
+    <header
+      className="flex flex-wrap items-center justify-between gap-y-2 px-4 sm:px-8 py-3 sm:py-4 border-b"
+      style={{ borderColor: 'var(--color-border)' }}
+    >
+      <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+        <Link to="/" className="flex items-center gap-2 font-display text-lg shrink-0">
           <PulseLogo />
           rounds
         </Link>
         {breadcrumb && (
-          <nav className="flex items-center gap-1.5 text-sm" style={{ color: 'var(--color-muted)' }}>
+          <nav className="flex items-center gap-1.5 text-xs sm:text-sm min-w-0 overflow-hidden" style={{ color: 'var(--color-muted)' }}>
             {breadcrumb.map((b, i) => (
-              <span key={i} className="flex items-center gap-1.5">
+              <span key={i} className="flex items-center gap-1.5 truncate">
                 {i > 0 && <span>/</span>}
                 {b.to ? (
-                  <Link to={b.to} className="hover:underline" style={{ color: 'var(--color-muted)' }}>
+                  <Link to={b.to} className="hover:underline truncate" style={{ color: 'var(--color-muted)' }}>
                     {b.label}
                   </Link>
                 ) : (
-                  <span style={{ color: 'var(--color-ink)' }}>{b.label}</span>
+                  <span className="truncate" style={{ color: 'var(--color-ink)' }}>
+                    {b.label}
+                  </span>
                 )}
               </span>
             ))}
           </nav>
         )}
       </div>
-      {center}
-      <div className="flex items-center gap-3">
+      {center && <div className="order-3 w-full flex justify-center sm:order-none sm:w-auto">{center}</div>}
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         <AccountControl />
         <ThemeToggle />
       </div>

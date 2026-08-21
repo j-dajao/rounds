@@ -162,8 +162,8 @@ export function Schedule() {
               const subject = subjects.find((s) => s.id === exam.subjectId)
               const daysAway = Math.round((new Date(exam.date).getTime() - todayStart) / (24 * 60 * 60 * 1000))
               return (
-                <Card key={exam.id} className="flex items-center justify-between !py-3">
-                  <div className="flex items-center gap-3">
+                <Card key={exam.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 !py-3">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="font-semibold text-sm">
                       {subject ? `${subject.icon} ${subject.name}` : 'Unknown subject'}
                     </span>
@@ -173,7 +173,7 @@ export function Schedule() {
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center justify-between sm:justify-end gap-3">
                     <span className="text-xs font-mono" style={{ color: daysAway <= 3 ? 'var(--color-rose)' : 'var(--color-muted)' }}>
                       {new Date(exam.date).toLocaleDateString()} ·{' '}
                       {daysAway < 0 ? 'passed' : daysAway === 0 ? 'today' : `${daysAway}d away`}

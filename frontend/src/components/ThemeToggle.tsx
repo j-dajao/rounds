@@ -12,11 +12,11 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-      className="flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm"
+      className="flex items-center gap-1.5 rounded-full border px-2.5 sm:px-3 py-1.5 text-sm shrink-0"
       style={{ borderColor: 'var(--color-border)', color: 'var(--color-ink)' }}
     >
       <span>{theme === 'light' ? '☀️' : '🌙'}</span>
-      {theme === 'light' ? 'Light' : 'Dark'}
+      <span className="hidden sm:inline">{theme === 'light' ? 'Light' : 'Dark'}</span>
     </button>
   )
 }

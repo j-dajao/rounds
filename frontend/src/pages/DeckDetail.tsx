@@ -132,9 +132,9 @@ export function DeckDetail() {
         breadcrumb={[{ label: 'Dashboard', to: '/' }, { label: subject.name }]}
       />
 
-      <main className="mx-auto max-w-6xl px-8 py-8 grid grid-cols-[1fr_320px] gap-6">
+      <main className="mx-auto max-w-6xl px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
         <div>
-          <div className="flex items-start justify-between mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
             <div>
               <Eyebrow>Deck detail</Eyebrow>
               {renamingDeck ? (
@@ -171,8 +171,8 @@ export function DeckDetail() {
                 </h1>
               )}
             </div>
-            <div className="flex items-center gap-4">
-              <div className="flex gap-2">
+            <div className="flex items-center gap-4 overflow-x-auto w-full sm:w-auto">
+              <div className="flex gap-2 shrink-0">
                 <ActionStackButton icon={<RotationIcon size={18} />} label="Rotation" onClick={() => navigate(`/study/${subjectId}?mode=rotation`)} />
                 <ActionStackButton icon={<PracticeIcon size={18} />} label="Practice" onClick={() => navigate(`/study/${subjectId}?mode=practice`)} />
                 <ActionStackButton icon={<RaceIcon size={18} />} label="Race" onClick={() => navigate(`/race/${subjectId}`)} />
@@ -183,8 +183,8 @@ export function DeckDetail() {
                   onClick={() => navigate(`/deck/${subjectId}/intake`)}
                 />
               </div>
-              <div className="w-px self-stretch" style={{ background: 'var(--color-border)' }} />
-              <div className="flex gap-1">
+              <div className="w-px self-stretch shrink-0" style={{ background: 'var(--color-border)' }} />
+              <div className="flex gap-1 shrink-0">
                 <IconOnlyButton
                   icon={<ArchiveIcon size={16} />}
                   label={subject.archived ? 'Unarchive' : 'Archive'}

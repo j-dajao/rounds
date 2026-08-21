@@ -103,15 +103,23 @@ export function Dashboard() {
         }
       />
 
-      <main className="mx-auto max-w-6xl px-8 py-8 space-y-8">
-        <Panel className="grid grid-cols-[auto_1fr_auto] items-center gap-8">
-          <div>
-            <Eyebrow style={{ color: '#8fa79a' }}>Current streak</Eyebrow>
-            <div className="font-display text-5xl mt-1" style={{ color: 'var(--color-mint)' }}>
-              {streak}
-              <span className="text-base font-sans ml-1" style={{ color: '#8fa79a' }}>
-                days
-              </span>
+      <main className="mx-auto max-w-6xl px-4 sm:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+        <Panel className="grid grid-cols-1 sm:grid-cols-[auto_1fr_auto] items-center gap-4 sm:gap-8">
+          <div className="flex items-center justify-between sm:block">
+            <div>
+              <Eyebrow style={{ color: '#8fa79a' }}>Current streak</Eyebrow>
+              <div className="font-display text-5xl mt-1" style={{ color: 'var(--color-mint)' }}>
+                {streak}
+                <span className="text-base font-sans ml-1" style={{ color: '#8fa79a' }}>
+                  days
+                </span>
+              </div>
+            </div>
+            <div className="text-right sm:hidden">
+              <div className="font-mono text-xl" style={{ color: 'var(--color-mint)' }}>
+                {totalDue === 0 ? '—' : `${totalDue} due`}
+              </div>
+              <Eyebrow style={{ color: '#8fa79a' }}>across subjects</Eyebrow>
             </div>
           </div>
           <div>
@@ -133,7 +141,7 @@ export function Dashboard() {
               />
             </svg>
           </div>
-          <div className="text-right">
+          <div className="text-right hidden sm:block">
             <div className="font-mono text-xl" style={{ color: 'var(--color-mint)' }}>
               {totalDue === 0 ? '—' : `${totalDue} due`}
             </div>
@@ -141,7 +149,7 @@ export function Dashboard() {
           </div>
         </Panel>
 
-        <div className="grid grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           <Card>
             <Eyebrow>Due today</Eyebrow>
             <div className="font-display text-2xl mt-1">
@@ -281,7 +289,7 @@ export function Dashboard() {
 
         <section>
           <h2 className="font-display text-xl mb-3">Subject Folders</h2>
-          <div className="grid grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
             {subjects.map((s) => {
               const subjectCards = cards.filter((c) => c.subjectId === s.id && c.status === 'active')
               const { fresh, learning, mastered } = masteryBreakdown(subjectCards)
@@ -330,7 +338,7 @@ export function Dashboard() {
               Archived ({archivedSubjects.length})
             </button>
             {showArchived && (
-              <div className="grid grid-cols-4 gap-5 mt-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 mt-3">
                 {archivedSubjects.map((s) => (
                   <Link key={s.id} to={`/deck/${s.id}`}>
                     <Card className="opacity-60">
