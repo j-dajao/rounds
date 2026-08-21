@@ -12,6 +12,7 @@ service cloud.firestore {
       return request.auth != null &&
         request.auth.token.email in [
           'daseconddajao@gmail.com',
+          'tiredvetstudent8@gmail.com',
           'monicaflorido17@gmail.com',
           'jasmineclaire0722@gmail.com',
           'friend@gmail.com'
