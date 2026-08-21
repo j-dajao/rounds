@@ -2,7 +2,7 @@
 
 **Spaced repetition for students who are tired of stitching five different study apps together.**
 
-Rounds started as a gift for my girlfriend, Dana — a vet med student juggling flashcards, a study timer, and cram sessions across five different apps. Building it made one thing obvious: that's not a Dana problem, it's a hardworking-student problem. So it grew into a real, hosted study app anyone can use built from scratch instead of paying for a subscription bundle. Upload your lecture notes as a PDF and get a review queue of flashcards in under a minute, parsed entirely in your browser: no AI subscription, no server round-trip, and — genuinely — no cost to run, ever.
+Rounds started as a gift for my girlfriend, Dana. A vet med student juggling flashcards, a study timer, and cram sessions across five different apps. Building it made one thing obvious: that's not a Dana problem, it's a hardworking-student problem. So it grew into a real, hosted study app anyone can use built from scratch instead of paying for a subscription bundle. Upload your lecture notes as a PDF and get a review queue of flashcards in under a minute, parsed entirely in your browser: no AI subscription, no server round-trip, and genuinely no cost to run, ever.
 
 ![Rounds dashboard — streak, due cards, exam tracking, and race mode at a glance](docs/screenshots/dashboardscreenshot.png)
 
@@ -26,9 +26,9 @@ Rounds started as a gift for my girlfriend, Dana — a vet med student juggling 
 ##  What it actually does
 
 - **Typed & multiple-choice spaced repetition**, Leitner-box scheduling, no artificial daily card limits
-- **PDF → flashcards**, entirely in your browser — drop in your lecture notes, get back a lesson-by-lesson review queue you approve card-by-card before anything gets saved
+- **PDF → flashcards**, entirely in your browser, drop in your lecture notes, get back a lesson-by-lesson review queue you approve card-by-card before anything gets saved
 - **Race Mode** — a timed sprint through a deck to see how fast and accurate you really are, with a personal-best tracker
-- **Pomodoro sessions** that aren't just a timer — the study phase runs an actual live session pulling your due cards, and falls back to a full review pass if nothing's due yet
+- **Pomodoro sessions** that aren't just a timer. The study phase runs an actual live session pulling your due cards, and falls back to a full review pass if nothing's due yet
 - **Practice mode** — drill an entire deck (not just what's due) without touching your real spaced-repetition stats, so you can warm up for a race without wrecking your numbers
 - **Schedule & exam tracking** — flag which subjects you have class for tomorrow, or an exam coming up this week, right from the dashboard
 - **Archive, rename, and clean up decks** without losing your history
@@ -36,7 +36,7 @@ Rounds started as a gift for my girlfriend, Dana — a vet med student juggling 
 
 ## The interesting part: no AI, on purpose
 
-Every other flashcard app in this space leans on an LLM to read your notes and write cards for you. Rounds doesn't call one — not because it couldn't, but because it doesn't need to, and because "free" should actually mean free, not "free until the API bill shows up."
+Every other flashcard app in this space leans on an LLM to read your notes and write cards for you. Rounds doesn't call one not because it couldn't, but because it doesn't need to, and because "free" should actually mean free, not "free until the API bill shows up."
 
 Instead, the PDF parser (`frontend/src/lib/pdfParser.ts`, built on [pdf.js](https://mozilla.github.io/pdf.js/)) does something closer to what a sharp human skimming a syllabus would do:
 
@@ -58,7 +58,7 @@ Run against a real 114-page veterinary physiology lecture, it correctly pulled o
 | Hosting | Firebase Hosting | Free static hosting, custom domain support |
 | Guest storage | `localStorage` | No account needed to use the app at all |
 
-There's no custom backend to write or host — Firebase (a fully-managed backend-as-a-service) handles auth and the database, and PDF parsing runs entirely client-side. The whole thing runs on Firebase's free **Spark** plan — no billing account, no card on file, ever.
+There's no custom backend to write or host Firebase (a fully-managed backend-as-a-service) handles auth and the database, and PDF parsing runs entirely client-side. The whole thing runs on Firebase's free **Spark** plan. No billing account. No card on file, ever.
 
 ## Getting started
 
